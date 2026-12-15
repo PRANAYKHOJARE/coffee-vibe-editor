@@ -2,11 +2,23 @@ import React from "react";
 
 const AuthLayout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <main className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-[#131118] px-4 py-8 text-white">
+    <main
+      style={{ backgroundColor: "#131118" }}
+      className="relative flex min-h-screen w-full items-center justify-center overflow-hidden px-4 py-8 text-white"
+    >
       {/* Warm coffee & amber ambient background glows */}
-      <div className="pointer-events-none absolute -top-24 -left-24 h-[420px] w-[420px] rounded-full bg-amber-600/15 blur-[130px]" />
-      <div className="pointer-events-none absolute top-1/4 -right-24 h-[460px] w-[460px] rounded-full bg-orange-500/15 blur-[140px]" />
-      <div className="pointer-events-none absolute -bottom-24 left-1/3 h-[380px] w-[380px] rounded-full bg-indigo-500/10 blur-[130px]" />
+      <div
+        style={{ backgroundColor: "rgba(217, 119, 6, 0.16)" }}
+        className="pointer-events-none absolute -top-24 -left-24 h-96 w-96 rounded-full blur-3xl"
+      />
+      <div
+        style={{ backgroundColor: "rgba(249, 115, 22, 0.16)" }}
+        className="pointer-events-none absolute top-1/4 -right-24 h-96 w-96 rounded-full blur-3xl"
+      />
+      <div
+        style={{ backgroundColor: "rgba(99, 102, 241, 0.12)" }}
+        className="pointer-events-none absolute -bottom-24 left-1/3 h-96 w-96 rounded-full blur-3xl"
+      />
 
       {/* Subtle floating code glyphs */}
       <span className="pointer-events-none absolute top-[22%] left-[18%] hidden font-mono text-sm text-white/10 md:block">
@@ -19,8 +31,14 @@ const AuthLayout = ({ children }: { children: React.ReactNode }) => {
         {">"}
       </span>
 
-      {/* Centered Auth Card */}
-      <div className="relative z-10 w-full max-w-[440px] rounded-2xl border border-white/10 bg-[#1e1c26]/90 px-7 py-9 shadow-[0_24px_80px_rgba(0,0,0,0.65)] backdrop-blur-xl sm:px-9">
+      {/* Centered Auth Card — guaranteed ~460px on desktop, full width on mobile */}
+      <div
+        style={{
+          width: "min(100%, 460px)",
+          backgroundColor: "rgba(30, 28, 38, 0.92)",
+        }}
+        className="relative z-10 rounded-2xl border border-white/10 px-6 py-8 shadow-2xl backdrop-blur-xl sm:px-9 sm:py-10"
+      >
         {children}
       </div>
     </main>
