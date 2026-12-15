@@ -284,6 +284,19 @@ const MainPlaygroundPage = () => {
     }
   };
 
+  const handleCloseAllFiles = useCallback(() => {
+    if (openFiles.length === 0) return;
+
+    if (hasUnsavedChanges) {
+      const confirmed = window.confirm(
+        "You have unsaved changes in one or more open files. Close all files anyway?"
+      );
+      if (!confirmed) return;
+    }
+
+    closeAllFiles();
+  }, [openFiles.length, hasUnsavedChanges, closeAllFiles]);
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey && e.key === "s") {
@@ -435,7 +448,7 @@ const MainPlaygroundPage = () => {
                     {isPreviewVisible ? "Hide" : "Show"} Preview
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={closeAllFiles}>
+                  <DropdownMenuItem onClick={handleCloseAllFiles}>
                     Close All Files
                   </DropdownMenuItem>
                 </DropdownMenuContent>
