@@ -76,7 +76,6 @@ const AddNewButton = () => {
         onClose={() => setIsModalOpen(false)}
         onSubmit={handleSubmit}
       />
-      // Todo Implement Template Selecting Model here
     </>
   );
 };
