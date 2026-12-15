@@ -152,9 +152,13 @@ export const useFileExplorer = create<FileExplorerState>((set, get) => ({
     });
   },
 
-  // ✅ Close all files
+ // ✅ Close all files
   closeAllFiles: () => {
+    const { openFiles } = get();
+    if (openFiles.length === 0) return;
+
     set({ openFiles: [], activeFileId: null, editorContent: "" });
+    toast.info("Closed all open files");
   },
 
   handleAddFile: async (
