@@ -39,7 +39,6 @@ import {
   X,
   Bot,
 } from "lucide-react";
-import { useParams } from "next/navigation";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import Editor from "@monaco-editor/react";
