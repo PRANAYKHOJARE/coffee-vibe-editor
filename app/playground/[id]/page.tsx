@@ -293,8 +293,8 @@ const MainPlaygroundPage = () => {
       if (!confirmed) return;
     }
 
-    closeAllFiles();
     router.push("/dashboard");
+    closeAllFiles(); 
   }, [hasUnsavedChanges, closeAllFiles, router]);
 
   useEffect(() => {
