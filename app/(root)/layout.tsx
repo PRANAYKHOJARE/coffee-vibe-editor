@@ -18,7 +18,7 @@ export default function HomeLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="relative flex min-h-screen flex-col">
+    <div className="relative flex min-h-screen flex-col justify-between overflow-x-hidden">
       <Header />
 
       {/* Background Grid */}
@@ -39,7 +39,9 @@ export default function HomeLayout({
       />
 
       {/* Page Content */}
-      <main className="relative z-20 flex-1 w-full pt-0">{children}</main>
+      <main className="relative z-20 flex flex-1 w-full items-center justify-center">
+        {children}
+      </main>
 
       <Footer />
     </div>
