@@ -49,9 +49,11 @@ import LoadingStep from "@/modules/playground/components/loader";
 import { PlaygroundEditor } from "@/modules/playground/components/playground-editor";
 import ToggleAI from "@/modules/playground/components/toggle-ai";
 import { useAISuggestions } from "@/modules/playground/hooks/useAISuggestion";
+import { useParams, useRouter } from "next/navigation";
 
 const MainPlaygroundPage = () => {
   const params = useParams() as { id?: string };
+  const router = useRouter();
   const id = params?.id ?? "";
 
   const [isPreviewVisible, setIsPreviewVisible] = useState(true);
@@ -285,17 +287,16 @@ const MainPlaygroundPage = () => {
   };
 
   const handleCloseAllFiles = useCallback(() => {
-    if (openFiles.length === 0) return;
-
     if (hasUnsavedChanges) {
       const confirmed = window.confirm(
-        "You have unsaved changes in one or more open files. Close all files anyway?"
+        "You have unsaved changes in one or more open files. Close all files and return to dashboard?"
       );
       if (!confirmed) return;
     }
 
     closeAllFiles();
-  }, [openFiles.length, hasUnsavedChanges, closeAllFiles]);
+    router.push("/dashboard");
+  }, [hasUnsavedChanges, closeAllFiles, router]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
