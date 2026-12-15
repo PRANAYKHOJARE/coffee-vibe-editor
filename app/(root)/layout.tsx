@@ -1,13 +1,15 @@
 import { Metadata } from "next";
 import { Footer } from "@/modules/home/footer";
 import { Header } from "@/modules/home/header";
-import { cn } from "@/lib/utils"; // Make sure this is imported if you use `cn`
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: {
-    template: "VobeCode - Editor",
-    default: "Code Editor For VibeCoders - Vibecode",
+    template: "%s | Coffee Vibe Editor",
+    default: "Coffee Vibe Editor — Vibe Code With Intelligence",
   },
+  description:
+    "AI-powered browser code editor and workspace built by Pranay Khojare.",
 };
 
 export default function HomeLayout({
@@ -16,14 +18,14 @@ export default function HomeLayout({
   children: React.ReactNode;
 }) {
   return (
-    <>
+    <div className="relative flex min-h-screen flex-col">
       <Header />
 
       {/* Background Grid */}
       <div
         className={cn(
-          "absolute inset-0",
-          "bg-size-[40px_40px]", // ✅ canonical form
+          "pointer-events-none absolute inset-0",
+          "bg-size-[40px_40px]",
           "bg-[linear-gradient(to_right,#e4e4e7_1px,transparent_1px),linear-gradient(to_bottom,#e4e4e7_1px,transparent_1px)]",
           "dark:bg-[linear-gradient(to_right,#262626_1px,transparent_1px),linear-gradient(to_bottom,#262626_1px,transparent_1px)]"
         )}
@@ -37,9 +39,9 @@ export default function HomeLayout({
       />
 
       {/* Page Content */}
-      <main className="z-20 relative w-full pt-0">{children}</main>
+      <main className="relative z-20 flex-1 w-full pt-0">{children}</main>
 
       <Footer />
-    </>
+    </div>
   );
 }
