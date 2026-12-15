@@ -5,48 +5,85 @@ import SignInFormClient from "@/modules/auth/components/sign-in-form-client";
 
 const Page = () => {
   return (
-    <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-[#0b0a10] px-4 py-10">
-      {/* Subtle ambient glow */}
-      <div className="pointer-events-none absolute top-1/3 left-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-500/10 blur-3xl" />
+    <div className="fixed inset-0 z-50 flex min-h-screen w-screen items-center justify-center overflow-y-auto bg-[#131118] px-4 py-8 text-white">
+      {/* Warm ambient background glows matching the coffee theme */}
+      <div className="pointer-events-none absolute -top-24 -left-24 h-[420px] w-[420px] rounded-full bg-amber-600/15 blur-[130px]" />
+      <div className="pointer-events-none absolute top-1/4 -right-24 h-[460px] w-[460px] rounded-full bg-orange-500/15 blur-[140px]" />
+      <div className="pointer-events-none absolute -bottom-24 left-1/3 h-[380px] w-[380px] rounded-full bg-indigo-500/10 blur-[130px]" />
 
-      {/* Centered Auth Card */}
-      <div className="relative z-10 flex w-full max-w-md flex-col items-center rounded-2xl border border-white/10 bg-[#14121b]/90 px-6 py-8 text-center shadow-2xl backdrop-blur-md sm:px-8 sm:py-10">
-        {/* Brand Badge */}
-        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-amber-500/25 bg-amber-500/10 px-4 py-1 text-xs font-medium tracking-wide text-amber-300">
-          <span>☕</span>
-          <span>Coffee Vibe Editor</span>
-        </div>
+      {/* Subtle floating code glyphs in background */}
+      <span className="pointer-events-none absolute top-[22%] left-[18%] hidden font-mono text-sm text-white/10 md:block">
+        {"</>"}
+      </span>
+      <span className="pointer-events-none absolute top-[34%] right-[24%] hidden font-mono text-sm text-white/10 md:block">
+        {"</>"}
+      </span>
+      <span className="pointer-events-none absolute bottom-[26%] left-[25%] hidden font-mono text-sm text-white/10 md:block">
+        {">"}
+      </span>
 
+      {/* Main Centered Card */}
+      <div className="relative z-10 flex w-full max-w-[440px] flex-col items-center rounded-2xl border border-white/10 bg-[#1e1c26]/90 px-7 py-9 text-center shadow-[0_24px_80px_rgba(0,0,0,0.65)] backdrop-blur-xl sm:px-9">
         {/* Illustration */}
-        <div className="mb-5 flex h-44 w-44 items-center justify-center rounded-2xl border border-white/5 bg-white/[0.02] p-3">
+        <div className="relative mb-5 flex h-44 w-44 items-center justify-center">
+          <div className="absolute inset-2 rounded-full bg-amber-500/15 blur-2xl" />
           <Image
             src="/login.svg"
-            alt="Login"
-            width={160}
-            height={160}
+            alt="Coffee Vibe Editor Developer"
+            width={176}
+            height={176}
             priority
-            className="h-full w-full object-contain"
+            className="relative z-10 h-full w-full object-contain drop-shadow-lg"
           />
         </div>
 
+        {/* Brand Pill */}
+        <div className="mb-4 inline-flex items-center gap-2 rounded-lg border border-amber-500/20 bg-[#2a2633] px-3.5 py-1.5 text-xs font-medium text-zinc-200 shadow-inner">
+          <span className="text-amber-400">☕</span>
+          <span>Coffee Vibe Editor</span>
+        </div>
+
         {/* Heading */}
-        <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-          Welcome Back 👋
+        <h1 className="text-3xl font-bold tracking-tight text-white">
+          Welcome Back <span className="inline-block">👋</span>
         </h1>
 
-        <p className="mt-3 max-w-sm text-sm leading-6 text-zinc-400">
-          Continue your coding journey by signing in with your Google account.
+        <p className="mt-2.5 text-sm text-zinc-400">
+          Continue your coding journey by signing in.
         </p>
 
-        {/* Login Button */}
-        <div className="mt-7 w-full">
+        {/* Divider with "Sign in" */}
+        <div className="my-6 flex w-full items-center gap-3">
+          <div className="h-px flex-1 bg-white/10" />
+          <span className="text-xs font-medium text-zinc-400">Sign in</span>
+          <div className="h-px flex-1 bg-white/10" />
+        </div>
+
+        {/* OAuth Buttons (Google + GitHub) */}
+        <div className="w-full">
           <SignInFormClient />
         </div>
 
-        {/* Footer */}
-        <p className="mt-6 text-xs text-zinc-500">
-          🔒 Secure authentication powered by Google
+        {/* Terms & Privacy */}
+        <p className="mt-6 text-[11px] leading-relaxed text-zinc-500">
+          By continuing, you agree to our{" "}
+          <span className="text-zinc-400 underline decoration-zinc-600 underline-offset-2">
+            Terms of Service
+          </span>{" "}
+          and{" "}
+          <span className="text-zinc-400 underline decoration-zinc-600 underline-offset-2">
+            Privacy Policy
+          </span>
+          .
         </p>
+
+        {/* Developer Credit */}
+        <div className="mt-5 w-full border-t border-white/5 pt-4">
+          <p className="text-xs text-zinc-400">
+            Built &amp; Developed by{" "}
+            <span className="font-semibold text-amber-300">Pranay Khojare</span>
+          </p>
+        </div>
       </div>
     </div>
   );
